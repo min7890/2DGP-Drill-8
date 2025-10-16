@@ -1,5 +1,5 @@
 from pico2d import load_image, get_time
-from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT
+from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT, SDLK_a
 
 from state_machine import StateMachine
 
@@ -20,6 +20,8 @@ def left_up(e): # e가  left key input 인가를 확인 T/F
 def space_down(e): # e가  space key input 인가를 확인 T/F
     return e[0] == 'INPUT' and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_SPACE
 
+def a_down(e):
+    return e[0] == 'INPUT' and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_a
 
 
 class Sleep:
@@ -98,6 +100,7 @@ class AutoRun:
         self.boy = boy
 
     def enter(self,e):
+
         pass
 
     def exit(self, e):
@@ -127,6 +130,7 @@ class Boy:
             self.SLEEP : {space_down: self.IDLE},
             self.IDLE : {time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN, right_up: self.RUN, left_up: self.RUN},
             self.RUN : {right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
+            self.AUTORUN : {a_down: self.AUTORUN}
         }
 
 
