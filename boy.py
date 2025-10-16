@@ -43,7 +43,6 @@ class Sleep:
             self.boy.image.clip_composite_draw(self.boy.frame * 100, 200, 100, 100, -3.141592/2, '', self.boy.x -25, self.boy.y-25, 100, 100)
 
 
-
 class Idle:
 
     def __init__(self, boy):
@@ -94,6 +93,21 @@ class Run:
         else: # face_dir == -1: # left
             self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y)
 
+class AutoRun:
+    def __init__(self, boy):
+        self.boy = boy
+
+    def enter(self,e):
+        pass
+
+    def exit(self, e):
+        pass
+
+    def do(self):
+        pass
+
+    def draw(self):
+        pass
 
 class Boy:
     def __init__(self):
@@ -106,6 +120,7 @@ class Boy:
         self.IDLE = Idle(self)
         self.SLEEP = Sleep(self)
         self.RUN = Run(self)
+        self.AUTORUN = AutoRun(self)
         self.state_machine = StateMachine(
             self.SLEEP,     #초기 상태
         {
