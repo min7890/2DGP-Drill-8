@@ -102,6 +102,7 @@ class AutoRun:
     def enter(self,e):
         if a_down(e):
             self.boy.dir = self.boy.face_dir = 1
+        self.boy.auto_run_start_time = get_time()
 
         pass
 
@@ -115,6 +116,9 @@ class AutoRun:
             self.boy.dir = self.boy.face_dir = 1
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * 20
+        if get_time() - self.boy.auto_run_start_time >= 5.0:
+            self.boy.state_machine.handle_state_event(('TIME_OUT', None))
+
 
         pass
 
@@ -144,7 +148,7 @@ class Boy:
             self.SLEEP : {space_down: self.IDLE},
             self.IDLE : {time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN, right_up: self.RUN, left_up: self.RUN, a_down: self.AUTORUN},
             self.RUN : {right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
-            self.AUTORUN : {}
+            self.AUTORUN : {time_out: self.IDLE}
         }
 
 
