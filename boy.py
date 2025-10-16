@@ -100,13 +100,13 @@ class AutoRun:
         self.boy = boy
 
     def enter(self,e):
-        if a_down(e):
-            self.boy.dir = self.boy.face_dir = 1
+        self.boy.dir = self.boy.face_dir = 1
         self.boy.auto_run_start_time = get_time()
 
         pass
 
     def exit(self, e):
+        self.boy.dir = 0
         pass
 
     def do(self):
@@ -148,7 +148,7 @@ class Boy:
             self.SLEEP : {space_down: self.IDLE},
             self.IDLE : {time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN, right_up: self.RUN, left_up: self.RUN, a_down: self.AUTORUN},
             self.RUN : {right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
-            self.AUTORUN : {time_out: self.IDLE}
+            self.AUTORUN : {time_out: self.IDLE, right_down: self.RUN, right_up: self.RUN, left_down: self.RUN, left_up: self.RUN}
         }
 
 
