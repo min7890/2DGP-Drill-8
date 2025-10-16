@@ -80,13 +80,15 @@ class Run:
         elif left_down(e) or right_up(e):
             self.boy.dir = self.boy.face_dir = -1
 
-
     def exit(self,e):
         pass
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir * 5
+
+        if 0 < self.boy.x + self.boy.dir * 5 < 800:
+            self.boy.x += self.boy.dir * 5
+
 
 
     def draw(self):
