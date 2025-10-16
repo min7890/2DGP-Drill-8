@@ -109,8 +109,12 @@ class AutoRun:
         pass
 
     def do(self):
+        if self.boy.x > 800:
+            self.boy.dir = self.boy.face_dir = -1
+        elif self.boy.x < 0:
+            self.boy.dir = self.boy.face_dir = 1
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir * 10
+        self.boy.x += self.boy.dir * 20
 
         pass
 
