@@ -75,9 +75,9 @@ class Run:
         self.boy = boy
 
     def enter(self,e):
-        if right_down(e) or right_up(e):
+        if right_down(e) or left_up(e):
             self.boy.dir = self.boy.face_dir = 1
-        elif left_down(e) or left_up(e):
+        elif left_down(e) or right_up(e):
             self.boy.dir = self.boy.face_dir = -1
 
 
