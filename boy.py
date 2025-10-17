@@ -89,8 +89,6 @@ class Run:
         if 0 < self.boy.x + self.boy.dir * 5 < 800:
             self.boy.x += self.boy.dir * 5
 
-
-
     def draw(self):
         if self.boy.face_dir == 1: # right
             self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y)
@@ -105,11 +103,8 @@ class AutoRun:
         self.boy.dir = self.boy.face_dir = 1
         self.boy.auto_run_start_time = get_time()
 
-        pass
-
     def exit(self, e):
         self.boy.dir = 0
-        pass
 
     def do(self):
         if self.boy.x > 800:
@@ -121,16 +116,11 @@ class AutoRun:
         if get_time() - self.boy.auto_run_start_time >= 5.0:
             self.boy.state_machine.handle_state_event(('TIME_OUT', None))
 
-
-        pass
-
     def draw(self):
         if self.boy.face_dir == 1: # right
             self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y + 30, 200, 200)
         else: # face_dir == -1: # left
             self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y + 30, 200, 200)
-
-        pass
 
 class Boy:
     def __init__(self):
@@ -151,14 +141,10 @@ class Boy:
             self.IDLE : {time_out: self.SLEEP, right_down: self.RUN, left_down: self.RUN, right_up: self.RUN, left_up: self.RUN, a_down: self.AUTORUN},
             self.RUN : {right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
             self.AUTORUN : {time_out: self.IDLE, right_down: self.RUN, right_up: self.RUN, left_down: self.RUN, left_up: self.RUN}
-        }
-
-
-        )
+        })
 
     def update(self):
         self.state_machine.update()
-
 
     def draw(self):
         self.state_machine.draw()
